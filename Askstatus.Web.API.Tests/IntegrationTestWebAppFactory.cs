@@ -60,7 +60,8 @@ public class IntegrationTestWebAppFactory : WebApplicationFactory<Program>, IAsy
         PapercutContainer = new PapercutBuilder("changemakerstudiosus/papercut-smtp:7.0").Build();
         MosquitoContainer = new ContainerBuilder("eclipse-mosquitto:2.0")
             .WithImage("eclipse-mosquitto:2.0")
-            .WithPortBinding(1883, true).WithResourceMapping("mosquitto.conf", "/mosquitto/config/")
+            .WithPortBinding(1883, true)
+            .WithResourceMapping(FilePath.Of("mosquitto.conf"), DirectoryPath.Of("/mosquitto/config/"))
             .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(1883)).Build();
         _keepAliveConnection = new SqliteConnection(_connectionString);
         _keepAliveConnection.Open();
