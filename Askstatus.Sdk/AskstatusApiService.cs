@@ -4,50 +4,58 @@ using Askstatus.Sdk.Sensors;
 using Askstatus.Sdk.System;
 using Askstatus.Sdk.Users;
 using Refit;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Askstatus.Sdk;
 public sealed class AskstatusApiService
 {
     public AskstatusApiService(HttpClient httpClient)
     {
-        var contentSerializer = new SystemTextJsonContentSerializer();
+        var jsonSerializerOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web)
+        {
+            TypeInfoResolver = new DefaultJsonTypeInfoResolver()
+        };
+        jsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        var contentSerializer = new SystemTextJsonContentSerializer(jsonSerializerOptions);
         //var contentSerializer = new NewtonsoftJsonContentSerializer();
-        IdentityApi = RestService.For<IIdentityApi>(httpClient, new RefitSettings
+        IdentityApi = RestService.ForGenerated<IIdentityApi>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
 
-        UserAPI = RestService.For<IUserAPI>(httpClient, new RefitSettings
+        UserAPI = RestService.ForGenerated<IUserAPI>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
 
-        RoleAPI = RestService.For<IRoleAPI>(httpClient, new RefitSettings
+        RoleAPI = RestService.ForGenerated<IRoleAPI>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
 
-        PowerDeviceAPI = RestService.For<IPowerDeviceAPI>(httpClient, new RefitSettings
+        PowerDeviceAPI = RestService.ForGenerated<IPowerDeviceAPI>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
 
-        DeviceDiscoverAPI = RestService.For<IDeviceDiscoverAPI>(httpClient, new RefitSettings
+        DeviceDiscoverAPI = RestService.ForGenerated<IDeviceDiscoverAPI>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
 
-        SystemAPI = RestService.For<ISystemAPI>(httpClient, new RefitSettings
+        SystemAPI = RestService.ForGenerated<ISystemAPI>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
 
-        SensorDiscoverAPI = RestService.For<ISensorDiscoverAPI>(httpClient, new RefitSettings
+        SensorDiscoverAPI = RestService.ForGenerated<ISensorDiscoverAPI>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
 
-        SensorAPI = RestService.For<ISensorAPI>(httpClient, new RefitSettings
+        SensorAPI = RestService.ForGenerated<ISensorAPI>(httpClient, new RefitSettings
         {
             ContentSerializer = contentSerializer
         });
